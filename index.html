@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avoid Steganography Scams — Personal Summary Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcc7c7;
+            color: #1e293b;
+        }
+
+        header {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .btn-primary {
+            background-color: #0ea5a1;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+
+        .btn-primary:hover {
+            background-color: #089185;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="fixed top-0 left-0 right-0 bg-white z-50">
+        <nav class="max-w-6xl mx-auto flex items-center justify-between py-4 px-6">
+            <div class="text-xl font-semibold text-teal-600">Detect Steganography Scams and stay safe</div>
+            <a href="https://rushipotdar07.github.io/Avoid-stegnography-scams/index.html" target="_blank"
+                class="shine inline-flex items-center gap-2 rounded-xl bg-black px-4 py-2 text-sm text-white hover:bg-blue/10 transition">
+                <span>View Group Project</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M13.5 4.5H21m0 0v7.5m0-7.5L12 13.5" />
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main class="pt-24">
+        <section class="text-center">
+            <h1 class="text-4xl font-bold mb-4">Stay Safe from Steganography Scams</h1>
+            <p class="max-w-2xl mx-auto text-slate-600 mb-6">This is my personal summary website highlighting our group
+                project designed to educate users about steganography scams and how to avoid them. We also developed a
+                Chrome extension to detect suspicious images on WhatsApp Web.</p>
+            <a href="#extension" class="btn-primary">Learn About Extension</a>
+        </section>
+
+        <section id="about" class="bg-gray-50">
+            <div class="max-w-6xl mx-auto text-center px-4">
+                <h2 class="text-2xl font-semibold mb-4 text-teal-600">About the Project</h2>
+                <p class="max-w-3xl mx-auto text-slate-600">Steganography is a technique used to hide malicious content
+                    inside images or files. Our project focuses on raising awareness, providing detection methods, and
+                    creating tools to safeguard users from hidden threats.</p>
+            </div>
+        </section>
+
+        <section id="extension">
+            <div class="max-w-6xl mx-auto text-center px-4">
+                <h2 class="text-2xl font-semibold mb-4 text-teal-600">
+                    WhatsApp Web Extension
+                </h2>
+                <p class="max-w-3xl mx-auto text-slate-600 mb-10">
+                    We developed a lightweight Chrome extension that scans WhatsApp Web chats
+                    for steganography-based scams. It detects risky media and suspicious links
+                    in real-time, ensuring users stay protected.
+                </p>
+
+                <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                    <img src="images/stegno2.png" alt="WhatsApp Extension Preview"
+                        class="gallery-img w-full h-56 object-cover rounded-xl shadow-md hover:shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+                    <img src="images/stego4.png" alt="WhatsApp Extension Preview"
+                        class="gallery-img w-full h-56 object-cover rounded-xl shadow-md hover:shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+                    <img src="images/stego3.png" alt="WhatsApp Extension Preview"
+                        class="gallery-img w-full h-56 object-cover rounded-xl shadow-md hover:shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+                </div>
+                <div class="space-x-3">
+                    <a href="https://github.com/rushipotdar07/WhatsappStegoimageDetector-Extension"
+                        class="btn-primary inline-block">Add to Chrome</a>
+                    <a href="https://github.com/rushipotdar07/WhatsappStegoimageDetector-Extension"
+                        class="text-teal-600 font-medium hover:underline">View on GitHub</a>
+                </div>
+            </div>
+
+            <!-- Lightbox modal -->
+            <div id="lightbox"
+                class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4 transition">
+                <img id="lightbox-img" src=""
+                    class="max-h-[90vh] max-w-[90vw] rounded-lg shadow-lg border border-white/20" />
+            </div>
+        </section>
+
+        <script>
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImg = document.getElementById("lightbox-img");
+            const galleryImgs = document.querySelectorAll(".gallery-img");
+
+            galleryImgs.forEach(img => {
+                img.addEventListener("click", () => {
+                    lightboxImg.src = img.src;
+                    lightbox.classList.remove("hidden");
+                });
+            });
+
+            // Close lightbox on click
+            lightbox.addEventListener("click", () => {
+                lightbox.classList.add("hidden");
+            });
+        </script>
+
+    </main>
+
+    <footer class="py-6 border-t border-gray-200 text-center text-sm text-slate-500">
+        © <span id="year"></span> Avoid Steganography Scams — Personal Summary
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
